@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<!--PROPIETARIOS :
+ALONSO ARENAS JESUS DANIEL 186952
+PONCE CISNEROS ANA KAREN 187463
+-->
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeXus - PGU</title>
+    <link rel="stylesheet" href="NeXuz.css">
+</head>
+<body>
+    <body>
+    <!-- Pantalla de Login -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+            <style>
+        .register-text { /* Estilo para mover el texto de registrp hacia abajo */
+        margin-top: 15px; /* Ajusta este valor para más o menos espacio */
+    }
+    </style>
+            <p class="register-text">
+            ¿No tienes cuenta? <a href="#" class="register-link"><b>Regístrate</b></a>
+        </p>
+        </div>
+    </div>
+
+    <!-- Aquí va tu app NeXus -->
+    <div class="app" id="appContent" style="display:none;">
+        <!-- Header, Main, etc... -->
+    </div>
+</body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">🕹️</div>
+                    <div class="logo-text">
+                        <span class="logo-title">NEXUS</span>
+                        <span class="logo-subtitle">ONE</span>
+                    </div>
+                </div>
+
+                <nav class="nav-desktop" id="navDesktop">
+                    <button class="nav-btn active" data-view="home">
+                        <span class="icon">🏠</span>
+                        Inicio
+                    </button>
+                    <button class="nav-btn" data-view="store">
+                        <span class="icon">📈</span>
+                        Tienda
+                    </button>
+                    <button class="nav-btn" data-view="library">
+                        <span class="icon">📚</span>
+                        Mi Biblioteca
+                    </button>
+                </nav>
+            </div>
+
+            <div class="header-right">
+                <button class="icon-btn search-btn" id="searchBtn">🔍</button>
+                <div class="arcade-badge" id="arcadeBadge">
+                    <span id="arcadePointsHeader">2847</span> ARCADE
+                </div>
+                <div class="avatar" id="profileBtn">
+                    <img src="2cae4975-377a-4cf6-8da9-6742b5222b79.jpg" alt="Profile">
+                </div>
+                <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <button class="mobile-nav-btn active" data-view="home">
+                <span class="icon">🏠</span>
+                Inicio
+            </button>
+            <button class="mobile-nav-btn" data-view="store">
+                <span class="icon">📈</span>
+                Tienda
+            </button>
+            <button class="mobile-nav-btn" data-view="library">
+                <span class="icon">📚</span>
+                Mi Biblioteca
+            </button>
+            <div class="mobile-arcade-info">
+                <p class="mobile-arcade-label">Puntos ARCADE</p>
+                <p class="mobile-arcade-points" id="arcadePointsMobile">2847</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home View -->
+        <div class="view active" id="homeView">
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <img src="fd5af68e-7798-4daf-8dae-7d860b420d58.jpg" alt="Cyberpunk 2077" class="hero-image">
+                <div class="hero-gradient"></div>
+                <div class="hero-content">
+                    <span class="hero-tag">EXCLUSIVO</span>
+                    <h1 class="hero-title">Cyberpunk 2077: Librería Fantasma</h1>
+                    <p class="hero-description">La expansión de espionaje definitiva ya está aquí. Descubre una nueva historia en NeXus con Cross-Buy en todas las plataformas.</p>
+                    <div class="hero-buttons">
+                        <button>
+                            <!-- From Uiverse.io by barisdogansutcu --> 
+                    <buttonclass="btn btn-outline" onclick="showNotification('Iniciando juego .....')"></buttonclass>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 36 36"
+                        width="36px"
+                        height="36px"
+                    >
+                        <rect width="36" height="36" x="0" y="0" fill="#fdd835"></rect>
+                        <path
+                        fill="#e53935"
+                        d="M38.67,42H11.52C11.27,40.62,11,38.57,11,36c0-5,0-11,0-11s1.44-7.39,3.22-9.59 c1.67-2.06,2.76-3.48,6.78-4.41c3-0.7,7.13-0.23,9,1c2.15,1.42,3.37,6.67,3.81,11.29c1.49-0.3,5.21,0.2,5.5,1.28 C40.89,30.29,39.48,38.31,38.67,42z"
+                        ></path>
+                        <path
+                        fill="#b71c1c"
+                        d="M39.02,42H11.99c-0.22-2.67-0.48-7.05-0.49-12.72c0.83,4.18,1.63,9.59,6.98,9.79 c3.48,0.12,8.27,0.55,9.83-2.45c1.57-3,3.72-8.95,3.51-15.62c-0.19-5.84-1.75-8.2-2.13-8.7c0.59,0.66,3.74,4.49,4.01,11.7 c0.03,0.83,0.06,1.72,0.08,2.66c4.21-0.15,5.93,1.5,6.07,2.35C40.68,33.85,39.8,38.9,39.02,42z"
+                        ></path>
+                        <path
+                        fill="#212121"
+                        d="M35,27.17c0,3.67-0.28,11.2-0.42,14.83h-2C32.72,38.42,33,30.83,33,27.17 c0-5.54-1.46-12.65-3.55-14.02c-1.65-1.08-5.49-1.48-8.23-0.85c-3.62,0.83-4.57,1.99-6.14,3.92L15,16.32 c-1.31,1.6-2.59,6.92-3,8.96v10.8c0,2.58,0.28,4.61,0.54,5.92H10.5c-0.25-1.41-0.5-3.42-0.5-5.92l0.02-11.09 c0.15-0.77,1.55-7.63,3.43-9.94l0.08-0.09c1.65-2.03,2.96-3.63,7.25-4.61c3.28-0.76,7.67-0.25,9.77,1.13 C33.79,13.6,35,22.23,35,27.17z"
+                        ></path>
+                        <path
+                        fill="#01579b"
+                        d="M17.165,17.283c5.217-0.055,9.391,0.283,9,6.011c-0.391,5.728-8.478,5.533-9.391,5.337 c-0.913-0.196-7.826-0.043-7.696-5.337C9.209,18,13.645,17.32,17.165,17.283z"
+                        ></path>
+                        <path
+                        fill="#212121"
+                        d="M40.739,37.38c-0.28,1.99-0.69,3.53-1.22,4.62h-2.43c0.25-0.19,1.13-1.11,1.67-4.9 c0.57-4-0.23-11.79-0.93-12.78c-0.4-0.4-2.63-0.8-4.37-0.89l0.1-1.99c1.04,0.05,4.53,0.31,5.71,1.49 C40.689,24.36,41.289,33.53,40.739,37.38z"
+                        ></path>
+                        <path
+                        fill="#81d4fa"
+                        d="M10.154,20.201c0.261,2.059-0.196,3.351,2.543,3.546s8.076,1.022,9.402-0.554 c1.326-1.576,1.75-4.365-0.891-5.267C19.336,17.287,12.959,16.251,10.154,20.201z"
+                        ></path>
+                        <path
+                        fill="#212121"
+                        d="M17.615,29.677c-0.502,0-0.873-0.03-1.052-0.069c-0.086-0.019-0.236-0.035-0.434-0.06 c-5.344-0.679-8.053-2.784-8.052-6.255c0.001-2.698,1.17-7.238,8.986-7.32l0.181-0.002c3.444-0.038,6.414-0.068,8.272,1.818 c1.173,1.191,1.712,3,1.647,5.53c-0.044,1.688-0.785,3.147-2.144,4.217C22.785,29.296,19.388,29.677,17.615,29.677z M17.086,17.973 c-7.006,0.074-7.008,4.023-7.008,5.321c-0.001,3.109,3.598,3.926,6.305,4.27c0.273,0.035,0.48,0.063,0.601,0.089 c0.563,0.101,4.68,0.035,6.855-1.732c0.865-0.702,1.299-1.57,1.326-2.653c0.051-1.958-0.301-3.291-1.073-4.075 c-1.262-1.281-3.834-1.255-6.825-1.222L17.086,17.973z"
+                        ></path>
+                        <path
+                        fill="#e1f5fe"
+                        d="M15.078,19.043c1.957-0.326,5.122-0.529,4.435,1.304c-0.489,1.304-7.185,2.185-7.185,0.652 C12.328,19.467,15.078,19.043,15.078,19.043z"
+                        ></path>
+                    </svg>
+                    <span class="now">now!</span>
+                    <span class="play">play</span>
+                    
+                    </button>
+                        </button>
+                        <button class="btn btn-outline" onclick="showNotification('Ver más información')">
+                            🤖 Más Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arcade Points -->
+            <div class="arcade-card">
+                <div class="arcade-header">
+                    <div class="arcade-info">
+                        <div class="arcade-icon">⚡</div>
+                        <div>
+                            <p class="arcade-label">Puntos ARCADE</p>
+                            <div class="arcade-points-display" onclick="triggerParticles()">
+                                <h2 class="arcade-points" id="arcadePointsMain">2847</h2>
+                                <span class="arcade-streak">📈 +120</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="openRedeemStore()">
+                        <img src="coin__1_-removebg-preview.png" width="60" height="50" alt="Canjear">
+                    </button>
+                </div>
+
+                <!-- barra de progreso -->
+                <div class="arcade-progress">
+                    <div class="progress-info">
+                        <span>Progreso a la siguiente recompensa</span>
+                        <span class="progress-value">847/1000</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 84.7%"></div>
+                    </div>
+                </div>
+
+                <div class="arcade-streak-info">
+                    <div class="streak-left">
+                        <span class="icon">🏆</span>
+                        <div>
+                            <p>Racha Diaria</p>
+                            <p class="streak-days">12 días consecutivos</p>
+                        </div>
+                    </div>
+                    <span class="badge badge-accent">👑 Gamer Dedicado</span>
+                </div>
+
+                <!-- Particles Container -->
+                <div class="particles-container" id="particlesContainer"></div>
+            </div>
+
+            <!-- Featured Games -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Destacados</h2>
+                    <button class="btn-text"  onclick="showNotification('Cargando ....')">Ver todo</button>
+                </div>
+                <div class="games-grid" id="featuredGames"></div>
+            </div>
+
+            <!-- News Hub -->
+            <div class="news-hub card">
+                <div class="card-header">
+                    <h2>Nuevos</h2>
+                </div>
+
+                <div class="tabs">
+                    <div class="tabs-list">
+                        <button class="tab active" data-tab="all">Todo</button>
+                        <button class="tab" data-tab="personalized">Para Ti</button>
+                        <button class="tab" data-tab="exclusive">Exclusivos</button>
+                        <button class="tab" data-tab="sales">Ofertas</button>
+                    </div>
+
+                    <div class="tabs-content" id="newsContent">
+                        <!-- News items will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library Integration -->
+            <div class="library-integration card">
+                <div class="card-header">
+                    <div>
+                        <h2>Integración de Librerías</h2>
+                        <p class="card-subtitle">Conecta tus plataformas para importar logros y personalizar tu experiencia</p>
+                    </div>
+                    <span class="badge badge-primary">2/4 Conectadas</span>
+                </div>
+
+                <div class="library-stats">
+                    <div class="stat">
+                        <p class="stat-value stat-primary">198</p>
+                        <p class="stat-label">Juegos Totales</p>
+                    </div>
+                    <div class="stat">
+                        <p class="stat-value stat-accent">13,297</p>
+                        <p class="stat-label">Logros</p>
+                    </div>
+                    <div class="stat">
+                        <p class="stat-value">1,760h</p>
+                        <p class="stat-label">Horas Jugadas</p>
+                    </div>
+                </div>
+
+                <div class="platforms-list" id="platformsList"></div>
+            </div>
+        </div>
+
+        <!-- Store View -->
+        <div class="view" id="storeView">
+            <div class="view-header">
+                <h1>Tienda Nexus ONE</h1>
+                <p class="view-subtitle">Todos los juegos incluyen Cross-Buy y Cross-Progression</p>
+            </div>
+
+            <div class="tabs">
+                <div class="tabs-list">
+                    <button class="tab active" data-store-tab="all">Todos</button>
+                    <button class="tab" data-store-tab="crossbuy">Cross-Buy</button>
+                    <button class="tab" data-store-tab="sales">Ofertas</button>
+                    <button class="tab" data-store-tab="new">Novedades</button>
+                </div>
+            </div>
+
+            <div class="games-grid" id="storeGames"></div>
+        </div>
+
+        <!-- Library View -->
+        <div class="view" id="libraryView">
+            <div class="view-header">
+                <h1>Mi Biblioteca</h1>
+                <p class="view-subtitle" id="libraryCount">2 juegos en tu colección</p>
+            </div>
+            <div class="games-grid" id="libraryGames"></div>
+        </div>
+
+        <!-- vista de perfil -->
+        <div class="view" id="profileView">
+            <div class="profile-header">
+                <div class="profile-avatar-large">
+                    <img src="2cae4975-377a-4cf6-8da9-6742b5222b79.jpg" alt="Profile">
+                </div>
+                <div class="profile-info">
+                    <h1>Pepo</h1>
+                    <p class="profile-id">ID: #pepos2006</p>
+                    <div class="profile-badges">
+                        <span class="badge badge-primary">Nivel 47</span>
+                        <span class="badge badge-accent">12 días de racha</span>
+                    </div>
+                </div>
+                <button class="btn btn-outline">⚙️ Configuración</button>
+            </div>
+
+            <!-- Arcade Points Card (duplicate for profile) -->
+            <div class="arcade-card">
+                <div class="arcade-header">
+                    <div class="arcade-info">
+                        <div class="arcade-icon">⚡</div>
+                        <div>
+                            <p class="arcade-label">Puntos ARCADE</p>
+                            <div class="arcade-points-display">
+                                <h2 class="arcade-points" id="arcadePointsProfile">2879</h2>
+                                <span class="arcade-streak">📈 +120</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="openRedeemStore()">
+                        🎁 Canjear
+                    </button>
+                </div>
+
+                <div class="arcade-progress">
+                    <div class="progress-info">
+                        <span>Progreso a la siguiente recompensa</span>
+                        <span class="progress-value">847/1000</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 84.7%"></div>
+                    </div>
+                </div>
+
+                <div class="arcade-streak-info">
+                    <div class="streak-left">
+                        <span class="icon">🏆</span>
+                        <div>
+                            <p>Racha Diaria</p>
+                            <p class="streak-days">12 días consecutivos</p>
+                        </div>
+                    </div>
+                    <span class="badge badge-accent">👑 Gamer Dedicado</span>
+                </div>
+            </div>
+
+            <!-- integración a las librerias (duplicado para el perfil) -->
+            <div class="library-integration card">
+                <div class="card-header">
+                    <div>
+                        <h2>Integración de Librerías</h2>
+                        <p class="card-subtitle">Conecta tus plataformas para importar logros y personalizar tu experiencia</p>
+                    </div>
+                    <span class="badge badge-primary">2/4 Conectadas</span>
+                </div>
+
+                <div class="library-stats">
+                    <div class="stat">
+                        <p class="stat-value stat-primary">198</p>
+                        <p class="stat-label">Juegos Totales</p>
+                    </div>
+                    <div class="stat">
+                        <p class="stat-value stat-accent">13,317</p>
+                        <p class="stat-label">Logros</p>
+                    </div>
+                    <div class="stat">
+                        <p class="stat-value">1,760h</p>
+                        <p class="stat-label">Horas Jugadas</p>
+                    </div>
+                </div>
+
+                <div class="platforms-list" id="platformsListProfile"></div>
+            </div>
+
+            <div class="profile-stats card">
+                <div class="stat">
+                    <p class="stat-value stat-primary">2</p>
+                    <p class="stat-label">Juegos</p>
+                </div>
+                <div class="stat">
+                    <p class="stat-value stat-accent">20</p>
+                    <p class="stat-label">Logros</p>
+                </div>
+                <div class="stat">
+                    <p class="stat-value">1,240h</p>
+                    <p class="stat-label">Jugadas</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="logo-icon-small">🕹️</div>
+                    <span class="footer-brand">NEXUS ONE</span>
+                </div>
+                <p class="footer-description">
+                    La plataforma definitiva de gaming multiplataforma con Cross-Buy y Cross-Progression.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Plataforma</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Desarrolladores</a></li>
+                    <li><a href="#">Soporte</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Privacidad (GDPR)</a></li><!--(Reglamento General de Protección de Datos) es una ley de privacidad de datos-->
+                    <li><a href="#">Bienestar Digital</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Comunidad</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Instagram </a></li>
+                    <li><a href="#">Youtube</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Nexus ONE. Libertad de juego, recompensa por lealtad.</p>
+        </div>
+        <!-- From Uiverse.io by kennyotsu --> 
+        <div class="notifications-container">
+        <div class="alert">
+            <div class="flex">
+            <div class="flex-shrink-0">
+                <svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 alert-svg">
+                <path clip-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" fill-rule="evenodd"></path>
+                </svg>
+            </div>
+            <div class="alert-prompt-wrap">
+                <p class="text-sm text-yellow-700">
+                Tu periodo de prueba de 18 años ha expirado. Ponte a trabajar o
+                <a class="alert-prompt-link" href="#">cámbiate a Premium.</a>
+                </p>
+            </div>
+        </div>
+        </div>
+        </div>        
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification"></div>
+
+    <script src="JS_NeXus/NeXus.js"></script>
+</body>
+</html>
